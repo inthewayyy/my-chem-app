@@ -473,7 +473,7 @@ export default function ChemApp() {
   const [searchFormula, setSearchFormula] = useState("");
   const [labSubst1, setLabSubst1] = useState(null);
   const [labSubst2, setLabSubst2] = useState(null);
-  const [labResult, setLabResult] = useState(null);
+  const [, setLabResult] = useState(null);
   const [quizState, setQuizState] = useState(null);
   const [gameState, setGameState] = useState(null);
   const [dailyDone, setDailyDone] = useState(false);
@@ -868,7 +868,7 @@ export default function ChemApp() {
       );
     }
 
-    const { questions, current, score, answers, phase, selected } = quizState;
+   const { questions, current, score, phase, selected } = quizState;
 
     if (phase === "result") {
       return (
@@ -1238,7 +1238,7 @@ export default function ChemApp() {
 
     // Lightning game
     if (gameState.type === "lightning") {
-      const {q, opts, selected, round, score, phase} = gameState;
+      const {q, opts, selected, round, score} = gameState;
       if (round > 8) {
         addXP(score*3);
         return (
